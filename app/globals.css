@@ -1,9 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
+/* Petradot design system — flat colour, hairline structure, one accent. */
+@theme {
+  --color-ink: #0f1419;
+  --color-ink-80: #3d4651;
+  --color-ink-60: #5b6470;
+  --color-accent: #c2410c;
+  --color-accent-hover: #a3360a;
+  --color-accent-on-ink: #f0835c;
+  --color-stone: #f4f4f1;
+  --color-well: #ededea;
+  --color-line: #e4e4e0;
+  --color-line-soft: #ededea;
+  --color-line-strong: #c9cbc5;
+  --color-tag: #d5d6d1;
+  --color-on-ink: #c9ced4;
+  --color-on-ink-meta: #8f98a3;
+  --color-ink-rule: #2a3038;
+  --color-ink-rule-strong: #3a414b;
+  --color-success: #1f7a4d;
+  --color-error: #b42318;
+  --color-focus: #175cd3;
 }
 
 html {
@@ -11,29 +28,23 @@ html {
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: #ffffff;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+.tnum {
+  font-feature-settings: "tnum";
 }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+h1,
+h2,
+h3 {
+  font-weight: 700;
 }

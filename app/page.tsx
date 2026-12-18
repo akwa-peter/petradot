@@ -1,21 +1,31 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
-import HomeProjects from "@/components/HomeProjects";
+import {
+  ClientStrip,
+  CtaBand,
+  Hero,
+  HowWeWork,
+  LaptopsTeaser,
+  PosShowcase,
+  SelectedWork,
+  ServicesOverview,
+} from "@/components/HomeSections";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <HomeProjects />
-      <Testimonials />
-      <Process />
+      <main>
+        <Hero />
+        <ClientStrip />
+        <ServicesOverview />
+        <PosShowcase />
+        <LaptopsTeaser />
+        <SelectedWork />
+        <HowWeWork />
+        <CtaBand />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

@@ -1,300 +1,227 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import Section from "./Section";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Send,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Container, Eyebrow, inputStyles, labelStyles } from "./ui";
+import { CONTACT } from "@/lib/data";
+import { sendQuoteRequest } from "@/lib/quote";
 
+const kinds = [
+  {
+    id: "software",
+    label: "Software",
+    sub: "App, backend, MVP",
+    qty: "Budget range (₦)",
+    qtyHint: "Optional",
+    detail: "What are you building, who is it for, and when do you need it?",
+  },
+  {
+    id: "pos",
+    label: "POS terminals",
+    sub: "Smart, countertop, mPOS",
+    qty: "Number of terminals",
+    qtyHint: "e.g. 50",
+    detail: "Preferred brands or models, acquiring bank, payment app, timeline…",
+  },
+  {
+    id: "laptops",
+    label: "Staff laptops",
+    sub: "Bulk office devices",
+    qty: "Number of laptops",
+    qtyHint: "e.g. 30",
+    detail: "Roles using them, preferred brand, software to install, timeline…",
+  },
+];
+
+const contactRows = [
+  { label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { label: "Phone", value: CONTACT.phone, href: CONTACT.phoneHref },
+  { label: "WhatsApp", value: "Start a chat", href: CONTACT.whatsapp },
+  { label: "Office", value: CONTACT.city },
+];
+
+const nextSteps = [
+  "A specialist reviews your request and calls to confirm details.",
+  "You get a written quote or project scope with timelines.",
+  "We deliver, configure and support — devices or software.",
+];
+
+// The static export prerenders without a query string, so remount once the
+// real search params are known to pick up ?need=, ?model= and ?tier=.
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{
-    type: "success" | "error" | null;
-    message: string;
-  }>({ type: null, message: "" });
+  const params = useSearchParams();
+  return <ContactForm key={params.toString()} params={params} />;
+};
 
-  const handleSubmit = async (e: React.FormEvent) => {
+const ContactForm = ({ params }: { params: URLSearchParams }) => {
+  const [kindId, setKindId] = useState(
+    kinds.some((k) => k.id === params.get("need")) ? params.get("need")! : "pos",
+  );
+  const kind = kinds.find((k) => k.id === kindId)!;
+
+  const preset = [params.get("model"), params.get("tier") && `${params.get("tier")} tier`]
+    .filter(Boolean)
+    .join(", ");
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
-    setSubmitStatus({ type: null, message: "" });
-
-    // Simulate API call - replace with your actual endpoint
-    setTimeout(() => {
-      setSubmitStatus({
-        type: "success",
-        message:
-          "Thank you for reaching out! We'll get back to you within 24 hours.",
-      });
-      setFormData({ name: "", email: "", company: "", message: "" });
-      setIsLoading(false);
-    }, 1500);
+    const data = new FormData(e.currentTarget);
+    const get = (key: string) => String(data.get(key) ?? "");
+    sendQuoteRequest(`Quote request: ${kind.label} — ${get("company")}`, {
+      Need: kind.label,
+      Company: get("company"),
+      Name: get("name"),
+      Email: get("email"),
+      Phone: get("phone"),
+      [kind.qty]: get("quantity"),
+      "Delivery city": get("city"),
+      Details: get("details"),
+      "NDA requested": data.get("nda") ? "Yes" : "",
+    });
   };
 
-  const contactInfo = [
-    {
-      icon: <Phone className="h-5 w-5" />,
-      title: "Phone",
-      value: "+234 916 142 7809",
-      href: "tel:+2349161427809",
-      description: "Mon-Fri, 9am-6pm WAT",
-    },
-    {
-      icon: <Mail className="h-5 w-5" />,
-      title: "Email",
-      value: "hello@petradot.com",
-      href: "mailto:hello@petradot.com",
-      description: "24/7 support available",
-    },
-    {
-      icon: <MapPin className="h-5 w-5" />,
-      title: "Office",
-      value: "Lagos, Nigeria",
-      href: "#",
-      description: "Global client base",
-    },
-    {
-      icon: <MessageCircle className="h-5 w-5" />,
-      title: "WhatsApp",
-      value: "Chat with us",
-      href: "https://wa.me/2349161427809",
-      description: "Quick responses",
-    },
-  ];
-
   return (
-    <Section id="contact" className="relative bg-white">
-      {/* Professional Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-size-[32px_32px]"></div>
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-linear-to-bl from-blue-500/5 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-linear-to-tr from-purple-500/5 to-transparent rounded-full blur-3xl"></div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg text-sm font-medium mb-6 border border-blue-100"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Get In Touch</span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Let&apos;s Discuss Your{" "}
-            <span className="text-blue-600">Project</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600 leading-relaxed"
-          >
-            Have a project in mind? We&apos;d love to hear about it. Send us a
-            message and we&apos;ll respond within 24 hours.
-          </motion.p>
+    <Container className="flex flex-wrap gap-20 pb-28 pt-12 md:pt-20">
+      <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-10">
+        <div className="flex flex-col gap-5">
+          <Eyebrow>Contact &amp; quotes</Eyebrow>
+          <h1 className="m-0 text-[40px] font-bold leading-[1.04] tracking-[-0.035em] md:text-[60px]">
+            Let&apos;s scope it.
+          </h1>
+          <p className="m-0 text-lg text-ink-80">
+            A software build, a POS rollout or laptops for a new team — contact us now.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8"
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="p-2 bg-blue-50 rounded-lg">
-                <Send className="h-5 w-5 text-blue-600" />
+        <div className="flex flex-col border-t border-ink">
+          {contactRows.map((row) => {
+            const content = (
+              <>
+                <span className="text-ink-60">{row.label}</span>
+                <span className="text-right font-semibold">{row.value}</span>
+              </>
+            );
+            const className =
+              "flex min-h-11 justify-between gap-4 border-b border-line py-[18px]";
+            return row.href ? (
+              <a key={row.label} href={row.href} className={className}>
+                {content}
+              </a>
+            ) : (
+              <div key={row.label} className={className}>
+                {content}
               </div>
-              <h3 className="text-2xl font-bold text-slate-900">
-                Send a Message
-              </h3>
-            </div>
+            );
+          })}
+        </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-slate-700 mb-2"
-                  >
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 border border-slate-200 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="John Doe"
-                    required
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-slate-700 mb-2"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 border border-slate-200 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="john@company.com"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="company"
-                  className="block text-sm font-medium text-slate-700 mb-2"
-                >
-                  Company Name
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  value={formData.company}
-                  onChange={(e) =>
-                    setFormData({ ...formData, company: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-slate-200 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Your Company Ltd."
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-slate-700 mb-2"
-                >
-                  Your Message *
-                </label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-slate-200 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
-                  placeholder="Tell us about your project..."
-                  required
-                />
-              </div>
-
-              {submitStatus.type && (
-                <div
-                  className={`p-4 rounded-lg flex items-start gap-3 ${
-                    submitStatus.type === "success"
-                      ? "bg-green-50 border border-green-200 text-green-700"
-                      : "bg-red-50 border border-red-200 text-red-700"
-                  }`}
-                >
-                  {submitStatus.type === "success" ? (
-                    <CheckCircle className="h-5 w-5 flex-shrink-0" />
-                  ) : (
-                    <AlertCircle className="h-5 w-5 flex-shrink-0" />
-                  )}
-                  <span className="text-sm">{submitStatus.message}</span>
-                </div>
-              )}
-
-              <motion.button
-                whileHover={{ scale: isLoading ? 1 : 1.02 }}
-                whileTap={{ scale: isLoading ? 1 : 0.98 }}
-                type="submit"
-                disabled={isLoading}
-                className="w-full bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-all font-semibold text-lg shadow-lg shadow-blue-600/20 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isLoading ? (
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Sending...</span>
-                  </div>
-                ) : (
-                  "Send Message"
-                )}
-              </motion.button>
-
-              <p className="text-xs text-slate-500 text-center">
-                By submitting, you agree to our privacy policy and terms of
-                service.
-              </p>
-            </form>
-          </motion.div>
-
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            {/* Contact Cards */}
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
-              <h3 className="text-2xl font-bold text-slate-900 mb-6">
-                Contact Information
-              </h3>
-              <div className="grid grid-cols-1 gap-4">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.href}
-                    className="group flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200"
-                  >
-                    <div className="p-3 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
-                      <div className="text-blue-600">{info.icon}</div>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm text-slate-500">{info.title}</p>
-                      <p className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        {info.value}
-                      </p>
-                      <p className="text-xs text-slate-400 mt-1">
-                        {info.description}
-                      </p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+        <div className="flex flex-col gap-5 rounded-lg bg-stone p-7">
+          <h2 className="m-0 text-lg">What happens next</h2>
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
+            {nextSteps.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink text-[13px] font-semibold text-white">
+                  {i + 1}
+                </span>
+                <span className="text-[15px]">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-    </Section>
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex min-w-0 flex-[1.4_1_520px] flex-col gap-6 rounded-lg border border-line p-6 sm:p-10"
+      >
+        <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
+          <legend className="pb-2.5 text-sm font-semibold">What do you need?</legend>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {kinds.map((k) => {
+              const active = k.id === kind.id;
+              return (
+                <button
+                  key={k.id}
+                  type="button"
+                  onClick={() => setKindId(k.id)}
+                  aria-pressed={active}
+                  className={`flex min-h-16 cursor-pointer flex-col gap-0.5 rounded-md border px-4 py-3.5 text-left ${
+                    active
+                      ? "border-ink bg-ink text-white"
+                      : "border-line-strong bg-white text-ink hover:border-ink"
+                  }`}
+                >
+                  <span className="text-[15px] font-semibold">{k.label}</span>
+                  <span className="text-[13px] opacity-80">{k.sub}</span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <label className={labelStyles}>
+            Company name
+            <input name="company" type="text" required className={inputStyles} />
+          </label>
+          <label className={labelStyles}>
+            Your name
+            <input name="name" type="text" required autoComplete="name" className={inputStyles} />
+          </label>
+          <label className={labelStyles}>
+            Work email
+            <input name="email" type="email" required autoComplete="email" className={inputStyles} />
+          </label>
+          <label className={labelStyles}>
+            Phone
+            <input name="phone" type="tel" placeholder="+234" autoComplete="tel" className={inputStyles} />
+          </label>
+          <label className={labelStyles}>
+            {kind.qty}
+            <input
+              name="quantity"
+              type={kind.id === "software" ? "text" : "number"}
+              min={kind.id === "software" ? undefined : 1}
+              placeholder={kind.qtyHint}
+              className={inputStyles}
+            />
+          </label>
+          <label className={labelStyles}>
+            Delivery city
+            <input name="city" type="text" placeholder="e.g. Lagos" className={inputStyles} />
+          </label>
+        </div>
+
+        <label className={labelStyles}>
+          Tell us more
+          <textarea
+            name="details"
+            rows={5}
+            required
+            defaultValue={preset ? `Interested in: ${preset}\n` : undefined}
+            placeholder={kind.detail}
+            className={`${inputStyles} h-auto resize-y py-3`}
+          />
+        </label>
+
+        <label className="flex items-start gap-2.5 text-sm text-ink-80">
+          <input name="nda" type="checkbox" className="mt-0.5 h-[18px] w-[18px] accent-ink" />
+          Send me an NDA before we discuss details
+        </label>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <span className="text-[13px] text-ink-60">
+            We only use your details to respond to this request.
+          </span>
+          <button
+            type="submit"
+            className="min-h-12 cursor-pointer rounded-md bg-accent px-7 py-3.5 font-semibold text-white hover:bg-accent-hover"
+          >
+            Send request
+          </button>
+        </div>
+      </form>
+    </Container>
   );
 };
 

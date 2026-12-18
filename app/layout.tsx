@@ -6,9 +6,9 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Petradot - Mobile App Development Company",
+  title: "Petradot — Software, POS terminals & business laptops",
   description:
-    "Build powerful, scalable, and user-friendly mobile apps with Petradot. We help startups, SMEs, and enterprises turn ideas into polished digital products.",
+    "Petradot builds mobile apps and backend systems, and supplies certified POS terminals and business laptops to companies across Nigeria.",
 };
 
 export default function RootLayout({

@@ -1,15 +1,25 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
 
+export const metadata: Metadata = {
+  title: "Contact & quotes — Petradot",
+  description:
+    "Request a quote for a software build, POS terminals or staff laptops.",
+};
+
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Navbar />
-      <main className="flex-1 mt-8 md:mt-12">
-        <Contact />
+      <main>
+        <Suspense>
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
-    </div>
+      <Footer compact />
+    </>
   );
 }
