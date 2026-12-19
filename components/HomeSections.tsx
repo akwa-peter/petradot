@@ -20,17 +20,16 @@ export function Hero() {
     <section className="border-b border-line">
       <Container className="flex flex-wrap items-end gap-16 pb-16 pt-16 md:pb-[88px] md:pt-24">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
-          <Eyebrow className="text-ink-60">
-            Software · Payment hardware · Office devices — Lagos, Nigeria
-          </Eyebrow>
+          {/* <Eyebrow className="text-ink-60">
+            Software · Payment hardware · Office devices
+          </Eyebrow> */}
           <h1 className="m-0 text-[40px] font-bold leading-[1.04] tracking-[-0.035em] md:text-[64px]">
             We build the software, and supply the devices your business runs on.
           </h1>
           <p className="m-0 max-w-[560px] text-lg leading-relaxed text-ink-80 md:text-[19px]">
             Petradot designs and ships mobile apps and backend systems, and
             supplies certified POS terminals and business laptops to companies
-            across Nigeria — one partner from first line of code to the device in
-            your staff&apos;s hands.
+            across Nigeria.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <ButtonLink href="/contact">
@@ -351,7 +350,7 @@ export function CtaBand() {
             Need an app, 50 terminals or 30 laptops?
           </h2>
           <p className="m-0 text-lg text-on-ink">
-            Tell us what you need. A specialist gets back to you with a clear
+            Tell us what you need. We will get back to you with a clear
             scope or a written quote.
           </p>
         </div>
