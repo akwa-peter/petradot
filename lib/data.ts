@@ -7,7 +7,7 @@ export const CONTACT = {
 };
 
 export const clients = [
-  { name: "Heirs Technologies", sector: "IT & cloud services", href: "https://heirstechnologies.com/" },
+  // { name: "Heirs Technologies", sector: "IT & cloud services", href: "https://heirstechnologies.com/" },
   { name: "RAD5 Tech Hub", sector: "Tech hub, Aba", href: "https://rad5.com.ng" },
   { name: "BSSL Technologies", sector: "Technology", href: "https://bssl.com.ng" },
   { name: "The Investor Side", sector: "Investment education", href: "https://theinvestorside.com/" },
@@ -24,7 +24,7 @@ export const softwareServices = [
 export const hardwareServices = [
   { name: "Mobile smart POS terminals", short: "PAX, SUNMI, Ingenico, Verifone, Newland" },
   { name: "Countertop terminals", short: "Fixed counters, supermarkets, banks" },
-  { name: "POS software & accessories", short: "Apps, paper rolls, chargers, cases" },
+  { name: "POS software, batteries & accessories", short: "Apps, paper rolls, chargers, cases" },
   { name: "Staff laptops", short: "Configured for office work, in bulk" },
 ];
 

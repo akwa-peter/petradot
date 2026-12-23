@@ -45,6 +45,7 @@ const QuickQuoteForm = () => {
         I need
         <select name="need" className={`${inputStyles} px-3`}>
           <option>POS terminals</option>
+          <option>POS batteries</option>
           <option>Staff laptops</option>
           <option>POS + laptops</option>
           <option>Software project</option>

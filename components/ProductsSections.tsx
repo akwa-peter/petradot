@@ -38,7 +38,7 @@ export function ProductsHeader() {
           </h1>
           <p className="m-0 max-w-[440px] text-[17px] text-ink-80">
             Custom software for your product, certified POS terminals for your
-            payments, and laptops for your staff — quoted, delivered and
+            payments, POS batteries, and laptops for your staff — quoted, delivered and
             supported by one team.
           </p>
         </div>
