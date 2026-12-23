@@ -24,6 +24,14 @@ const kinds = [
     detail: "Preferred brands or models, acquiring bank, payment app, timeline…",
   },
   {
+    id: "batteries",
+    label: "POS batteries",
+    sub: "Replacement, accessories",
+    qty: "Number of batteries",
+    qtyHint: "e.g. 50",
+    detail: "Acquiring bank, payment app, timeline…",
+  },
+  {
     id: "laptops",
     label: "Staff laptops",
     sub: "Bulk office devices",
